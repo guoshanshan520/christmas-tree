@@ -123,5 +123,30 @@
         }, 250);
       })();
     </script>
+    <script>
+      // 调试：?debug=1 时把运行时错误显示在左下角，方便排查（正常使用不受影响）
+      (function () {
+        if (!/[?&]debug=1/.test(location.search)) return;
+        var box = document.createElement('pre');
+        box.style.cssText =
+          'position:fixed;left:8px;bottom:8px;z-index:99999;max-width:90vw;max-height:42vh;overflow:auto;' +
+          'background:rgba(120,20,20,.92);color:#fff;font:12px/1.5 ui-monospace,monospace;padding:8px;' +
+          'border-radius:8px;white-space:pre-wrap;display:none';
+        function mount() { if (document.body && !box.parentNode) document.body.appendChild(box); }
+        setTimeout(mount, 0);
+        function show(t) {
+          mount();
+          box.textContent = (box.textContent ? box.textContent + '\n' : '') + t;
+          box.style.display = 'block';
+        }
+        window.addEventListener('error', function (e) {
+          show('ERR ' + e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno);
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          show('REJ ' + ((r && (r.stack || r.message)) || r));
+        });
+      })();
+    </script>
   </body>
 </html>
