@@ -37,7 +37,7 @@ node serve.mjs --no-open
 ### 部署到网上（可选）
 
 仓库带了 GitHub Pages 自动部署（`.github/workflows/pages.yml`）。在仓库 **Settings → Pages** 里把 Source 选成 **GitHub Actions**，之后每次推送到 `main` 都会自动上线，地址形如
-`https://<你的用户名>.github.io/aurora-noel-christmas-tree/`。
+`https://<你的用户名>.github.io/christmas-tree/`。
 
 页面用的是相对路径，放在子路径下也能正常跑；摄像头手势在 HTTPS 下可用。
 
