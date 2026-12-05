@@ -7,3 +7,39 @@
 /* 隐藏左上角 Aurora Noel 品牌标识 */
 .brand{display:none!important}
 
+
+
+/* 隐藏顶部状态条“圣诞树｜静待星光”和底部操作提示“拖动旋转 / 按住绽放” */
+.status{display:none!important}
+.quick-hints{display:none!important}
+
+/* 定制祝福按钮移到右上角 */
+.name-button{position:fixed!important;top:max(23px,env(safe-area-inset-top))!important;right:max(34px,env(safe-area-inset-right))!important;left:auto!important;margin:0!important;z-index:3}
+@media(max-width:759px){.name-button{top:max(13px,env(safe-area-inset-top))!important;right:max(13px,env(safe-area-inset-right))!important}}
+
+/* 底部提示隐藏后，操作指南仍固定在右下角 */.help-button{margin-left:auto}
+
+
+/* 音乐按钮也放到右上角，排在定制祝福右侧 */
+.music-toggle{position:fixed!important;top:calc(max(23px,env(safe-area-inset-top)) - 3px)!important;right:max(34px,env(safe-area-inset-right))!important;margin:0!important;z-index:3}
+.name-button{right:calc(max(34px,env(safe-area-inset-right)) + 47px)!important}
+@media(max-width:759px){
+  .music-toggle{top:calc(max(13px,env(safe-area-inset-top)) - .5px)!important;right:max(13px,env(safe-area-inset-right))!important}
+  .name-button{right:calc(max(13px,env(safe-area-inset-right)) + 41px)!important}
+}
+
+/* 右侧三个场景按钮整体上移（仅桌面/平板竖排时生效） */
+@media(min-width:760px){
+  .dock{top:32%}
+}
+
+/* 标题 / 中文副标题 / 倒计时之间加大间距 */
+.hero-wish{margin-top:14px!important}
+.hero-actions{margin-top:20px!important}
+/* 中间这行中文副标题字号放大（自定义祝福时的个性化文案保持原样） */
+.hero-wish:not(.is-personal){font-size:clamp(14px,1.35vw,18px)!important;letter-spacing:.06em!important}
+@media(max-width:759px){
+  .hero-wish{margin-top:10px!important}
+  .hero-actions{margin-top:12px!important}
+  .hero-wish:not(.is-personal){font-size:12px!important}
+}
