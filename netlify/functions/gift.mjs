@@ -4,6 +4,7 @@ const STORE_NAME = "christmas-gifts";
 const MAX_JSON_BYTES = 5 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
 const TTL_MS = 365 * 24 * 60 * 60 * 1000;
+const AUDIO_WRITE_WINDOW_MS = 60 * 60 * 1000;
 const ID_RE = /^[a-zA-Z0-9]{8,20}$/;
 
 const memory = new Map();
@@ -108,7 +109,8 @@ function normalizeRecord(raw) {
     removed,
     photos,
     audioName: text(raw.audioName, 100),
-    hasAudio: Boolean(raw.hasAudio),
+    hasAudio: false,
+    audioType: "",
     createdAt: Date.now(),
     expiresAt: Date.now() + TTL_MS,
   };
@@ -189,6 +191,10 @@ export default async function handler(req) {
     const id = url.searchParams.get("id");
     const gift = await loadGift(id);
     if (gift.error) return gift.error;
+
+    if (Date.now() - Number(gift.record.createdAt || 0) > AUDIO_WRITE_WINDOW_MS) {
+      return jsonResponse({ error: "read-only" }, 403);
+    }
 
     const length = Number(req.headers.get("content-length") || 0);
     if (length > MAX_AUDIO_BYTES) return jsonResponse({ error: "too-large" }, 413);
