@@ -8,7 +8,6 @@ const AUDIO_WRITE_WINDOW_MS = 60 * 60 * 1000;
 const ID_RE = /^[a-zA-Z0-9]{8,20}$/;
 
 const memory = new Map();
-let blobApiPromise;
 
 const CORS_HEADERS = {
   "access-control-allow-origin": "*",
@@ -28,17 +27,14 @@ function jsonResponse(data, status = 200) {
 }
 
 async function blobApi() {
-  if (!blobApiPromise) {
-    blobApiPromise = (async () => {
-      try {
-        const { getStore } = await import("@netlify/blobs");
-        return { kind: "netlify", store: getStore({ name: STORE_NAME, consistency: "strong" }) };
-      } catch {
-        return { kind: "memory", store: null };
-      }
-    })();
+  // Netlify injects a short-lived Blobs token into the function context.
+  // Do not cache the store object: a warm function would keep using an expired token.
+  try {
+    const { getStore } = await import("@netlify/blobs");
+    return { kind: "netlify", store: getStore({ name: STORE_NAME, consistency: "strong" }) };
+  } catch {
+    return { kind: "memory", store: null };
   }
-  return blobApiPromise;
 }
 
 const recordKey = (id) => `json/${id}`;
