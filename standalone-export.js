@@ -83,6 +83,7 @@
         audioB64 = bytesToBase64(new Uint8Array(await res.arrayBuffer()));
       }
     }
+    gift.hasAudio = Boolean(audioB64);
 
     let finalCss = css
       .replace('url(../fonts/cormorant.woff2)', 'url(data:font/woff2;base64,' + bytesToBase64(new Uint8Array(font1)) + ')')
@@ -92,8 +93,9 @@
 /* 单页分享：去掉编辑/手势/底部提示等入口，避免在本地文件里点不到资源 */
 .dock,.help-button,.quick-hints,.footer,.status,.brand{display:none!important}
 body{overflow-x:hidden}
-.hero-copy{max-width:calc(100vw - 28px)!important}
+.hero-copy{width:auto!important;max-width:calc(100vw - 28px)!important}
 .hero h1{white-space:normal!important}
+.hero-wish{white-space:normal!important;width:auto!important}
 `;
 
     const giftJson = JSON.stringify(gift).replace(/</g, '\\u003c');
