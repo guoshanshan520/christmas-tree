@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist && cp index.html favicon.png dist/ && cp -r assets audio fonts mediapipe dist/"
+  command = "mkdir -p dist && cp index.html favicon.png standalone-export.js dist/ && cp -r assets audio fonts mediapipe dist/"
   publish = "dist"
 
 [functions]
