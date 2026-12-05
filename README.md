@@ -34,6 +34,12 @@ node serve.mjs --no-open
 
 > 不要直接双击 `index.html`。浏览器会把 `file://` 下的 ES Module 拦住，页面白屏。必须走本地 HTTP 服务。
 
+### 不想装 Node：下载便携版
+
+到 [Releases · v1.0.0-shared](https://github.com/guoshanshan520/christmas-tree/releases/tag/v1.0.0-shared) 下载 `aurora-noel-shared-portable.zip`，解压后双击 `启动本地版.bat`。里面已经带了 Node 运行时，不需要另外安装；浏览器会打开 <http://127.0.0.1:8084/>。
+
+便携版使用的仍是本文下面写的共用后台。
+
 ### 部署到网上 / 分享祝福
 
 本项目当前的分享后端是：
