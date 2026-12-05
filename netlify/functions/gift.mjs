@@ -10,12 +10,19 @@ const ID_RE = /^[a-zA-Z0-9]{8,20}$/;
 const memory = new Map();
 let blobApiPromise;
 
+const CORS_HEADERS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, PUT, OPTIONS",
+  "access-control-allow-headers": "content-type",
+};
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
+      ...CORS_HEADERS,
     },
   });
 }
@@ -138,7 +145,7 @@ export default async function handler(req) {
   if (req.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
-      headers: { allow: "GET, POST, PUT, OPTIONS" },
+      headers: { allow: "GET, POST, PUT, OPTIONS", ...CORS_HEADERS },
     });
   }
 
@@ -180,6 +187,7 @@ export default async function handler(req) {
         headers: {
           "content-type": gift.record.audioType || "audio/mpeg",
           "cache-control": "public, max-age=86400",
+          ...CORS_HEADERS,
         },
       });
     }
